@@ -1,0 +1,164 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document>
+  <Engineering version="V21" />
+  <DocumentInfo>
+    <Created>2026-10-19T10:43:51.634529Z</Created>
+    <ExportSetting>WithDefaults</ExportSetting>
+    <InstalledProducts>
+      <Product>
+        <DisplayName>Totally Integrated Automation Portal</DisplayName>
+        <DisplayVersion>V21</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>STEP 7 Professional</DisplayName>
+        <DisplayVersion>V21</DisplayVersion>
+      </Product>
+      <OptionPackage>
+        <DisplayName>STEP 7 Safety</DisplayName>
+        <DisplayVersion>V21</DisplayVersion>
+      </OptionPackage>
+      <OptionPackage>
+        <DisplayName>Tech WebApplication</DisplayName>
+        <DisplayVersion>V21</DisplayVersion>
+      </OptionPackage>
+      <Product>
+        <DisplayName>WinCC Basic/Comfort/Advanced</DisplayName>
+        <DisplayVersion>V21</DisplayVersion>
+      </Product>
+      <Product>
+        <DisplayName>WinCC Unified</DisplayName>
+        <DisplayVersion>V21</DisplayVersion>
+      </Product>
+    </InstalledProducts>
+  </DocumentInfo>
+  <SW.Blocks.GlobalDB ID="0">
+    <AttributeList>
+      <AutoNumber>true</AutoNumber>
+      <DBAccessibleFromOPCUA>true</DBAccessibleFromOPCUA>
+      <DBAccessibleFromWebserver>true</DBAccessibleFromWebserver>
+      <HeaderAuthor />
+      <HeaderFamily />
+      <HeaderName />
+      <HeaderVersion>0.1</HeaderVersion>
+      <Interface>
+        <Sections xmlns="http://www.siemens.com/automation/Openness/SW/Interface/v5">
+          <Section Name="Static">
+            <Member Name="Counter_Int" Datatype="Int" Remanence="NonRetain" Accessibility="Public">
+              <AttributeList>
+                <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+                <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+                <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+                <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+              </AttributeList>
+            </Member>
+            <Member Name="Ramp_Real" Datatype="Real" Remanence="NonRetain" Accessibility="Public">
+              <AttributeList>
+                <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+                <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+                <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+                <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+              </AttributeList>
+            </Member>
+            <Member Name="Status_String" Datatype="String[20]" Remanence="NonRetain" Accessibility="Public">
+              <AttributeList>
+                <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+                <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+                <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+                <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+              </AttributeList>
+            </Member>
+            <Member Name="Tick_Bool" Datatype="Bool" Remanence="NonRetain" Accessibility="Public">
+              <AttributeList>
+                <BooleanAttribute Name="ExternalAccessible" SystemDefined="true">true</BooleanAttribute>
+                <BooleanAttribute Name="ExternalVisible" SystemDefined="true">true</BooleanAttribute>
+                <BooleanAttribute Name="ExternalWritable" SystemDefined="true">true</BooleanAttribute>
+                <BooleanAttribute Name="SetPoint" SystemDefined="true">false</BooleanAttribute>
+              </AttributeList>
+            </Member>
+          </Section>
+        </Sections>
+      </Interface>
+      <IsOnlyStoredInLoadMemory>false</IsOnlyStoredInLoadMemory>
+      <IsRetainMemResEnabled>false</IsRetainMemResEnabled>
+      <IsWriteProtectedInAS>false</IsWriteProtectedInAS>
+      <MemoryLayout>Optimized</MemoryLayout>
+      <MemoryReserve>100</MemoryReserve>
+      <Name>DB_MultiTypeValues</Name>
+      <Namespace />
+      <Number>7</Number>
+      <ProgrammingLanguage>DB</ProgrammingLanguage>
+    </AttributeList>
+    <ObjectList>
+      <MultilingualText ID="1" CompositionName="Comment">
+        <ObjectList>
+          <MultilingualTextItem ID="2" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text> SCL external source: simulated values across the primitive types missing
+ from this PLC's tag table -- every real tag on PLC_1 is Bool (see
+ ../TiaOPCUATags/'s dump, referenced in ../plc_blocks/FB_SensorReadout.scl),
+ so unlike that file there's nothing physical to mirror here. This is
+ Simulate-only: an Int counter, a Real ramp derived from it, a String that
+ cycles through a few status words, and a Bool that tracks the same tick
+ used to drive them all -- one value updated per tick, easy to follow on a
+ monitor table.
+
+ Same two-timer oscillator this toolset already uses for a reliable
+ flasher (see FB_SensorReadout.scl's header for why a single self-fed TON
+ doesn't work -- Q only holds TRUE for one scan, invisible to any
+ monitor poll), but only the rising edge of that oscillation is used here
+ as a "tick" to advance the values once per period, rather than driving
+ an output directly.
+
+ Also mirrors the elementary-type DB members into actual PLC tags each
+ tick -- DB_MultiTypeValues.Counter_Int etc. are DB members, not tags
+ (not addressable, don't show up in a tag table dump), so anything
+ wanting these values the same way it reads Tag_1/Pulse_ip/etc. (e.g.
+ OPC UA) needs real tags. These 3 must already exist in the project's
+ tag table before this compiles -- add them by hand first:
+   Counter_Int_Tag : Int  : %MW20
+   Ramp_Real_Tag   : Real : %MD24
+   Tick_Bool_Tag   : Bool : %M30.0
+ Addresses picked clear of PLC_1's existing %M10.0/%M10.1 (Tag_7/Tag_8)
+ and of each other -- confirmed via ../TiaOPCUATags/'s tag dump.
+
+ Status_String has no tag-table equivalent -- confirmed on this S7-1500:
+ absolute-addressed (%M) PLC tags are restricted to elementary types
+ (Bool/Byte/Word/DWord/Int/Real/etc.); String is a structured type
+ (length header + char array) and TIA Portal won't offer it at all for
+ an addressed tag, not even via typing it in manually. String data can
+ only live inside a DB on this platform -- DB_MultiTypeValues.Status_String
+ stays the only way to reach it (e.g. via OPC UA browsing the DB
+ directly, or Openness), no tag-table mirror for it.
+
+ Import into an existing TIA Portal project via the GUI (or via
+ ../TiaSclImport/):
+   1. Program blocks > External source files > Add new external file >
+      pick this .scl file.
+   2. Right-click the added source file > "Generate blocks from source"
+      -- produces both "DB_MultiTypeValues" and "FB_MultiTypeValues".
+   3. Drag FB_MultiTypeValues into Main [OB1] (creates its instance DB),
+      set its Simulate input to TRUE, call it once per scan, compile,
+      download.
+   4. Open DB_MultiTypeValues, click "Monitor all" -- Counter_Int
+      increments 0..100 (wrapping), Ramp_Real tracks it scaled by 0.5,
+      Status_String cycles IDLE/RUNNING/WARNING/FAULT, and Tick_Bool
+      flips -- all once per second. The 4 tags above track the same
+      values and can be watched/read the same way as any other tag.</Text>
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+      <MultilingualText ID="3" CompositionName="Title">
+        <ObjectList>
+          <MultilingualTextItem ID="4" CompositionName="Items">
+            <AttributeList>
+              <Culture>en-US</Culture>
+              <Text />
+            </AttributeList>
+          </MultilingualTextItem>
+        </ObjectList>
+      </MultilingualText>
+    </ObjectList>
+  </SW.Blocks.GlobalDB>
+</Document>
