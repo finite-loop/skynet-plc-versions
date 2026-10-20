@@ -1,14 +1,14 @@
 {
-  "version_id": 1,
+  "version_id": 2,
   "work_unit_id": 2,
-  "sequence": 1,
+  "sequence": 2,
   "kind": "capture",
   "triggered_by": "j.alvarez",
-  "created_at": "2026-10-20T11:47:57.257303+00:00",
-  "message": "first version",
+  "created_at": "2026-10-20T11:48:58.803077+00:00",
+  "message": "second version",
   "cpu_article_number": "6ES7 212-1BG50-0XB0",
   "firmware": "V4.1",
   "tia_version": "V21",
   "restored_from_sequence": null,
-  "local_commit": "b4db84a71b8658dfbee6539b3dc9040ead703e34"
+  "local_commit": "f71af42c125ada262434781b4e9ed7d7b3059e6f"
 }
