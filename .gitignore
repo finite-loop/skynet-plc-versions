@@ -1,0 +1,3 @@
+project/*.info
+project/**/~*
+project/IM/SearchIndex/

@@ -1,0 +1,14 @@
+{
+  "version_id": 1,
+  "work_unit_id": 2,
+  "sequence": 1,
+  "kind": "capture",
+  "triggered_by": "j.alvarez",
+  "created_at": "2026-10-20T11:47:57.257303+00:00",
+  "message": "first version",
+  "cpu_article_number": "6ES7 212-1BG50-0XB0",
+  "firmware": "V4.1",
+  "tia_version": "V21",
+  "restored_from_sequence": null,
+  "local_commit": "b4db84a71b8658dfbee6539b3dc9040ead703e34"
+}
