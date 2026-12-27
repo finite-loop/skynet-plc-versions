@@ -1,14 +1,14 @@
 {
-  "version_id": 10,
+  "version_id": 11,
   "work_unit_id": 2,
-  "sequence": 8,
-  "kind": "restore",
+  "sequence": 9,
+  "kind": "capture",
   "triggered_by": "j.alvarez",
-  "created_at": "2026-12-21T12:58:16.809197+00:00",
-  "message": "Restored from v5",
+  "created_at": "2026-12-27T18:19:33.309785+00:00",
+  "message": "After recipe change",
   "cpu_article_number": "6ES7 212-1BG50-0XB0",
   "firmware": "V4.1",
   "tia_version": "V21",
-  "restored_from_sequence": 5,
-  "local_commit": "97b2ed62599d2ec6e2bd66abb85a930a74c6be9b"
+  "restored_from_sequence": null,
+  "local_commit": "7f7e8d57388a60be955bb8ceb8dabdd8064ff3f1"
 }
