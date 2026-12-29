@@ -2,7 +2,7 @@
 <Document>
   <Engineering version="V21" />
   <DocumentInfo>
-    <Created>2026-12-29T01:41:40.1303585Z</Created>
+    <Created>2026-12-29T01:45:37.9890443Z</Created>
     <ExportSetting>WithDefaults</ExportSetting>
     <InstalledProducts>
       <Product>
@@ -244,7 +244,9 @@
                     <Component Name="HMI.O0.2" />
                   </Symbol>
                 </Access>
-                <Part Name="Contact" UId="24" />
+                <Part Name="Contact" UId="24">
+                  <Negated Name="operand" />
+                </Part>
                 <Part Name="Coil" UId="25" />
                 <Part Name="Coil" UId="26" />
               </Parts>

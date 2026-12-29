@@ -1,14 +1,14 @@
 {
-  "version_id": 19,
+  "version_id": 20,
   "work_unit_id": 2,
-  "sequence": 17,
+  "sequence": 18,
   "kind": "capture",
   "triggered_by": "j.alvarez",
-  "created_at": "2026-12-29T01:41:47.136534+00:00",
-  "message": "Update Network",
+  "created_at": "2026-12-29T01:45:45.742525+00:00",
+  "message": "Revert Network",
   "cpu_article_number": "6ES7 212-1BG50-0XB0",
   "firmware": "V4.1",
   "tia_version": "V21",
   "restored_from_sequence": null,
-  "local_commit": "812da8c1db3bbab780c1b908fd0db23f4ddbd148"
+  "local_commit": "364782defd4ce7fd76646bc3647b7e2a5ba3f330"
 }
