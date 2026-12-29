@@ -1,14 +1,14 @@
 {
-  "version_id": 18,
+  "version_id": 19,
   "work_unit_id": 2,
-  "sequence": 16,
+  "sequence": 17,
   "kind": "capture",
   "triggered_by": "j.alvarez",
-  "created_at": "2026-12-29T01:35:19.703407+00:00",
-  "message": "Added TEST.12.28.1 Tag",
+  "created_at": "2026-12-29T01:41:47.136534+00:00",
+  "message": "Update Network",
   "cpu_article_number": "6ES7 212-1BG50-0XB0",
   "firmware": "V4.1",
   "tia_version": "V21",
   "restored_from_sequence": null,
-  "local_commit": "de524b8b102faaedf96772f453b2e23ef715a5a7"
+  "local_commit": "812da8c1db3bbab780c1b908fd0db23f4ddbd148"
 }
