@@ -1,14 +1,14 @@
 {
-  "version_id": 16,
+  "version_id": 17,
   "work_unit_id": 2,
-  "sequence": 14,
+  "sequence": 15,
   "kind": "capture",
   "triggered_by": "j.alvarez",
-  "created_at": "2026-12-28T10:27:56.643541+00:00",
-  "message": null,
+  "created_at": "2026-12-29T01:22:55.238113+00:00",
+  "message": "Siemens Trainer with FW V4.1",
   "cpu_article_number": "6ES7 212-1BG50-0XB0",
   "firmware": "V4.1",
   "tia_version": "V21",
   "restored_from_sequence": null,
-  "local_commit": "0f53ad873d871053a0515c89c768859381d0eda2"
+  "local_commit": "0e0f8a108f210dd17968515fd0162268a4ea4187"
 }
