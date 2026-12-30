@@ -1,14 +1,14 @@
 {
-  "version_id": 31,
+  "version_id": 32,
   "work_unit_id": 2,
-  "sequence": 29,
-  "kind": "restore",
+  "sequence": 30,
+  "kind": "pre-restore",
   "triggered_by": "j.alvarez",
-  "created_at": "2026-12-30T15:00:42.584022+00:00",
-  "message": "Restored from v4",
+  "created_at": "2026-12-30T15:12:17.62732+00:00",
+  "message": "Before restoring v24",
   "cpu_article_number": "6ES7 212-1BG50-0XB0",
   "firmware": "V4.1",
   "tia_version": "V21",
-  "restored_from_sequence": 4,
-  "local_commit": "27816327bddf5cfef34b62c295b2501d31f5aa3e"
+  "restored_from_sequence": null,
+  "local_commit": "06b90eb6b7ea4b75d57a43fdacabe231aa4c032b"
 }
